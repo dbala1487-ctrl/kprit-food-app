@@ -2,8 +2,8 @@ import { BrowserRouter, Link, Route, Routes, useLocation } from "react-router-do
 
 import Home from "./Home.jsx";
 import Veg from "./Veg.jsx";
-import NonVeg from "./NonVeg.jsx";
-import AboutUs from "./AboutUs.jsx";
+import NonVeg from "./Nonveg.jsx";
+import AboutUs from "./Aboutus.jsx";
 import Cart from "./Cart.jsx";
 
 import { useSelector } from "react-redux";
