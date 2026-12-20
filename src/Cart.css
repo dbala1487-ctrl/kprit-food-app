@@ -1,0 +1,47 @@
+.cart-container {
+  text-align: center;
+  padding: 30px;
+  background-color: #f5fff5;
+  min-height: 100vh;
+}
+
+.cart-container h1 {
+  color: darkgreen;
+  font-size: 32px;
+  margin-bottom: 30px;
+}
+
+.cart-container h2 {
+  color: gray;
+  margin-top: 50px;
+}
+
+.cart-item {
+  background-color: white;
+  width: 350px;
+  margin: 20px auto;
+  padding: 25px;
+  border-radius: 15px;
+  box-shadow: 0 4px 12px lightgray;
+  text-align: left;
+}
+
+.cart-item h3 {
+  color: #333;
+  font-size: 17px;
+  margin: 12px;
+}
+
+.cart-item button {
+  background-color: red;
+  color: white;
+  border: none;
+  padding: 10px 25px;
+  border-radius: 7px;
+  cursor: pointer;
+  margin: 10px;
+}
+
+.cart-item button:hover {
+  background-color: darkred;
+}

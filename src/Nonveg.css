@@ -1,0 +1,130 @@
+.nonveg-container {
+  width: 100%;
+  padding: 30px;
+  box-sizing: border-box;
+  background-color: #fffafa;
+}
+
+.nonveg-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 25px;
+}
+
+.nonveg-card {
+  background-color: white;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+  transition: 0.3s ease;
+}
+
+.nonveg-card:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+.nonveg-image {
+  width: 100%;
+  height: 190px;
+  position: relative;
+  overflow: hidden;
+}
+
+.nonveg-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: 0.4s ease;
+}
+
+.nonveg-card:hover .nonveg-image img {
+  transform: scale(1.08);
+}
+
+.nonveg-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background-color: #e63946;
+  color: white;
+  padding: 6px 13px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.nonveg-details {
+  padding: 15px;
+}
+
+.nonveg-details h3 {
+  margin: 5px 0;
+  font-size: 19px;
+  color: #333;
+}
+
+.nonveg-details p {
+  color: #888;
+  font-size: 13px;
+  margin: 10px 0;
+}
+
+.nonveg-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 15px;
+}
+
+.nonveg-footer h3 {
+  color: #e63946;
+  font-size: 21px;
+}
+
+.nonveg-footer button {
+  background-color: #e63946;
+  color: white;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 7px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.nonveg-footer button:hover {
+  background-color: #b71c1c;
+}
+
+/* Tablet */
+
+@media (max-width: 992px) {
+  .nonveg-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 650px) {
+  .nonveg-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .nonveg-container {
+    padding: 12px;
+  }
+
+  .nonveg-image {
+    height: 140px;
+  }
+
+  .nonveg-footer {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+}
