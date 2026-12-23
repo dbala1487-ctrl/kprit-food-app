@@ -1,26 +1,51 @@
 import { BrowserRouter, Link, Route, Routes, useLocation } from "react-router-dom";
-
+// Import required components from React Router
+// Import all page components
 import Home from "./Home.jsx";
 import Veg from "./Veg.jsx";
-import NonVeg from "./NonVeg.jsx";
-import AboutUs from "./AboutUs.jsx";
+import NonVeg from "./Nonveg.jsx";
+import AboutUs from "./Aboutus.jsx";
 import Cart from "./Cart.jsx";
+import Register from "./Register.jsx";
+import Login from "./login.jsx";
+
+
 
 import { useSelector } from "react-redux";
+// Import useSelector to access Redux store data
 import "./App.css";
+// Import CSS for styling
 
 function Navbar() {
+  // Create Navbar component
   const cartItems = useSelector((state) => state.cart);
+  // Get cart items from Redux store
   const location = useLocation();
+  let user = JSON.parse(localStorage.getItem("loggedInUser"));
 
+
+  let logoutLogics = () =>{
+     // Remove logged in user
+    localStorage.removeItem("loggedInUser");
+
+    // Refresh page
+    window.location.reload();
+  }
+
+
+  // Get the current page URL
   return (
     <header className="main-navbar">
+      {/* Display website logo and name */}
+      
 
       <Link to="/home" className="nav-logo">
+
         Fresh<span>Mart</span>
       </Link>
 
       <nav className="nav-menu">
+        {/* Navigation menu */}
 
         <Link
           to="/home"
@@ -30,7 +55,10 @@ function Navbar() {
         </Link>
 
         <Link
+
           to="/veg"
+          // Veg page navigation link
+
           className={location.pathname === "/veg" ? "active" : ""}
         >
           Veg
@@ -38,6 +66,7 @@ function Navbar() {
 
         <Link
           to="/nonveg"
+          // Non-Veg page navigation link
           className={location.pathname === "/nonveg" ? "active" : ""}
         >
           Non-Veg
@@ -45,6 +74,7 @@ function Navbar() {
 
         <Link
           to="/aboutus"
+          // About Us page navigation link
           className={location.pathname === "/aboutus" ? "active" : ""}
         >
           About Us
@@ -52,10 +82,25 @@ function Navbar() {
 
         <Link
           to="/cart"
+          // Cart page navigation link and display cart item count
           className={location.pathname === "/cart" ? "active cart-link" : "cart-link"}
         >
           🛒 Cart ({cartItems.length})
         </Link>
+        <Link to="/register">Register</Link>
+      
+        {user ? (
+              <>
+                <span>Welcome {user.email?.split('@')[0]}</span>
+		           <button onClick={logoutLogics}>Logout</button>
+               </>
+            ): (
+            <Link to="/login" className="nav-link">
+              <span>Login</span>
+            </Link>
+            )}
+
+
 
       </nav>
 
@@ -64,18 +109,37 @@ function Navbar() {
 }
 
 function App() {
+  // Main App component
   return (
+    // Enable navigation between different pages
     <BrowserRouter>
 
       <Navbar />
+      {/* Display the navigation bar */}
+      
 
       <Routes>
+        
+      {/* Define routes for all application pages */}
         <Route path="/" element={<Home />} />
+        {/* Display Home page */}
         <Route path="/home" element={<Home />} />
+        {/* Display Veg page */}
         <Route path="/veg" element={<Veg />} />
         <Route path="/nonveg" element={<NonVeg />} />
+        {/* Display  nonVeg page */}
         <Route path="/aboutus" element={<AboutUs />} />
+        {/* Display aboutus page */}
         <Route path="/cart" element={<Cart />} />
+        {/* Display cart page */}
+        <Route path="/register" element={<Register />} />
+        {/* Display  register page */}
+        <Route path="/login" element={<Login />} />
+        {/* Display login page */}
+
+        
+
+
       </Routes>
 
     </BrowserRouter>
@@ -83,3 +147,4 @@ function App() {
 }
 
 export default App;
+// Export App component for use in main.jsx

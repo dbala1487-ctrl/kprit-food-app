@@ -1,13 +1,21 @@
 import React from "react";
+// import react library.
 import "./Veg.css";
+// import css for styling the veg page.
 import { useDispatch } from "react-redux";
+// import usedispatch to send actions to redux store
 import { addToCart } from "./CartSlice";
+//  import addtocart action from cartslice.
 
 import 'react-toastify/dist/ReactToastify.css';
+// import toastify for notification msgs
 import { toast, ToastContainer } from "react-toastify";
 
 function Veg() {
+  // veg component
   const vegetables = [
+    // array containing vegetable details
+    // store vegetables info such as name price and image
   { id: 1, name: "Tomato", price: 30, image: "https://images.unsplash.com/photo-1546094096-0df4bcaaa337?w=500" },
   { id: 2, name: "Potato", price: 35, image: "https://images.unsplash.com/photo-1518977676601-b53f82aba655?w=500" },
   { id: 3, name: "Onion", price: 40, image: "https://images.unsplash.com/photo-1508747703725-719777637510?w=500" },
@@ -30,21 +38,32 @@ function Veg() {
   { id: 20, name: "Sweet Corn", price: 50, image: "https://images.unsplash.com/photo-1551754655-cd27e38d2076?w=500" }
 ];
   let dispatch = useDispatch();
+  //intialize redux dispatch to send actions to the store
 
   return (
+    // main container for the veg page
     <div className="veg-container">
     
+    
     <ToastContainer position="top-center" autoClose={5000} />
+    
+
 
       <div className="veg-grid">
+        
         {vegetables.map((item) => (
+          // loop through veg and display each item
           <div className="veg-card" key={item.id}>
+            
             <div className="veg-image">
+              
               <img src={item.image} alt={item.name} />
               <span className="fresh-badge">Fresh</span>
+            
             </div>
 
             <div className="veg-details">
+              
               <h3>{item.name}</h3>
 
               <p>{item.quantity}</p>
@@ -54,6 +73,7 @@ function Veg() {
 
                <button onClick={() => {dispatch(addToCart(item));
 							      toast.success(`Product ${item.name} added to cart successfully!`);}}>  
+                    
 		Add to Cart
 	</button>
               </div>
