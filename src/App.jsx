@@ -147,4 +147,7 @@ function App() {
 }
 
 export default App;
+<<<<<<< HEAD
 // Export App component for use in main.jsx
+=======
+>>>>>>> 4529297efe0a61685bae3923157c4d13857a35e5
